@@ -15,7 +15,10 @@ install_ytdlp() {
     if [[ "$OSTYPE" == "darwin"* ]]; then
         URL="https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos"
     else
-        URL="https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux"
+        case "$(uname -m)" in
+            aarch64|arm64) URL="https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux_aarch64" ;;
+            *) URL="https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux" ;;
+        esac
     fi
     
     BIN_PATH="$INSTALL_DIR/yt-dlp"
