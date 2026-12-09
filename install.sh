@@ -46,7 +46,17 @@ install_ytdlp() {
     echo -e "\e[90m     Please restart your terminal to use 'yt-dlp'.\e[0m"
 }
 
+
+clean_path_rc() {
+    for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
+        if [ -f "$rc" ] && grep -q ".local/bin" "$rc"; then
+            grep -v ".local/bin" "$rc" > "${rc}.tmp" && mv "${rc}.tmp" "$rc"
+        fi
+    done
+}
+
 uninstall_ytdlp() {
+    clean_path_rc
     INSTALL_DIR="$HOME/.yt-dlp"
 
     echo -e "\e[33m [*] Removing YT-DLP files...\e[0m"
